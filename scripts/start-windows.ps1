@@ -9,7 +9,15 @@ $env:UV_PROJECT_ENVIRONMENT = Join-Path $root '.venv'
 
 function Test-FileHash([string] $Path, [string] $Expected) {
     if (-not [IO.File]::Exists($Path)) { return $false }
-    return ((Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash -eq $Expected)
+    # Use .NET directly, even when another shell has overridden PSModulePath.
+    $algorithm = [Security.Cryptography.SHA256]::Create()
+    try {
+        $stream = [IO.File]::OpenRead($Path)
+        try {
+            $digest = [BitConverter]::ToString($algorithm.ComputeHash($stream)).Replace('-', '')
+            return ($digest -eq $Expected)
+        } finally { $stream.Dispose() }
+    } finally { $algorithm.Dispose() }
 }
 
 function Get-ExistingUv {

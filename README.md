@@ -146,6 +146,6 @@ uv run --frozen python scripts/package.py
 
 发布前还应在干净目录中复核完整文件清单，用密钥扫描工具检查源码、提交历史和 ZIP，人工查看预览图。程序中的通用格式检查不能替代人工审核。
 
-用 PowerShell 的 `Get-FileHash .\xingyu.zip -Algorithm SHA256` 或 macOS、Linux 的 `shasum -a 256 xingyu.zip` 核对[发行校验值](https://github.com/GPIOX/xingyu/releases/latest/download/SHA256SUMS.txt)。Linux 也可运行 `sha256sum -c SHA256SUMS.txt`。
+用 Windows 的 `certutil -hashfile .\xingyu.zip SHA256` 或 macOS、Linux 的 `shasum -a 256 xingyu.zip` 核对[发行校验值](https://github.com/GPIOX/xingyu/releases/latest/download/SHA256SUMS.txt)。Linux 也可运行 `sha256sum -c SHA256SUMS.txt`。
 
 星座内容仅供娱乐与自我探索。字体授权文本见 [Cinzel](app/static/fonts/Cinzel-OFL.txt) 和 [Noto Serif SC](app/static/fonts/NotoSerifSC-OFL.txt)。
